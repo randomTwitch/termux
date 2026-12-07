@@ -3,6 +3,17 @@
 #New twitch account what to do: Create a new nthTwitchColor.ascii file, create a new grep if's for n-1TwitchColor.ascii file if all grep if's are passed write $1 && copy buffer to that new n+1 file
 #
 
+echo $1 |& grep "https...www.twitch.tv.*" >& /dev/null; set s=$status;
+if ( $s == 0 ) then;
+    set l = `echo $1 | sed 1,2s/www/m/`/home;
+    #(am start -a android.intent.action.VIEW -d "$l" > /dev/null;&);&
+    termux-clipboard-set $l;
+    (am start -n com.android.chrome/com.google.android.apps.chrome.Main > /dev/null;&);&
+    unset l;
+    wait;
+    exit 1;
+endif
+
 if ( $* == "" ) then;
     (am start -n com.android.chrome/com.google.android.apps.chrome.Main > /dev/null;&);&
     #(am start -n mark.via.gp/mark.via.Shell;&);&;
